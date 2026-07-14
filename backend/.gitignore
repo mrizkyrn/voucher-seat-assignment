@@ -1,3 +1,6 @@
 node_modules
 .env
+dist
 /src/generated/prisma
+prisma/vouchers.db
+prisma/vouchers.db-journal

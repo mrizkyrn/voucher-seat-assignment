@@ -7,6 +7,7 @@ import {
   notFoundHandler,
   errorHandler,
 } from "@/middleware/error.middleware.js";
+import voucherRoutes from "@/modules/voucher/voucher.routes.js";
 
 const app = express();
 
@@ -16,13 +17,15 @@ app.use(express.json());
 
 app.use(httpLogger);
 
-app.get("/health", (req, res) => {
+app.get("/api/health", (req, res) => {
   res.status(200).json({
     status: "ok",
     timestamp: new Date().toISOString(),
     uptime: process.uptime(),
   });
 });
+
+app.use("/api", voucherRoutes);
 
 app.use(notFoundHandler);
 app.use(errorHandler);

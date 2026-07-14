@@ -1,0 +1,25 @@
+### Health
+GET http://localhost:3000/health
+
+###
+
+POST http://localhost:3000/api/check
+Content-Type: application/json
+
+{
+  "flightNumber": "GA102",
+  "date": "2025-07-12"
+}
+
+###
+
+POST http://localhost:3000/api/generate
+Content-Type: application/json
+
+{
+  "name": "Sarah",
+  "id": "98123",
+  "flightNumber": "GA102",
+  "date": "2025-07-12",
+  "aircraft": "Airbus 320"
+}

@@ -2,8 +2,6 @@
 
 import { type ReactNode } from "react";
 
-import { Toaster } from "@/components/ui/sonner";
-import { QueryProvider } from "./query-provider";
 import { ThemeProvider } from "./theme-provider";
 
 interface ProvidersProps {
@@ -11,12 +9,5 @@ interface ProvidersProps {
 }
 
 export function Providers({ children }: ProvidersProps) {
-  return (
-    <QueryProvider>
-      <ThemeProvider>
-        {children}
-        <Toaster />
-      </ThemeProvider>
-    </QueryProvider>
-  );
+  return <ThemeProvider>{children}</ThemeProvider>;
 }

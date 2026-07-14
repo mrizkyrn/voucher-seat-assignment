@@ -11,3 +11,19 @@ generator client {
 datasource db {
   provider = "sqlite"
 }
+
+model Voucher {
+  id             Int      @id @default(autoincrement())
+  crewName       String   @map("crew_name")
+  crewId         String   @map("crew_id")
+  flightNumber   String   @map("flight_number")
+  flightDate     String   @map("flight_date")
+  aircraftType   String   @map("aircraft_type")
+  seat1          String
+  seat2          String
+  seat3          String
+  createdAt      DateTime @default(now()) @map("created_at")
+
+  @@unique([flightNumber, flightDate])
+  @@map("vouchers")
+}
